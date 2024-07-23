@@ -55,7 +55,7 @@ PC/SC device scanner
 V 1.7.1 (c) 2001-2022, Ludovic Rousseau <ludovic.rousseau@free.fr>
 SCardEstablishContext: Service not available.
 ```
-# Resetear el servicio pcscd si el este no esta disponible
+## Resetear el servicio pcscd si el este no esta disponible
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo systemctl restart pcscd.service 
@@ -265,5 +265,5 @@ Traceback (most recent call last):
 ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset 0)
 ```
 # OpenCells
-Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com/index.php/about/
+Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com.
 
