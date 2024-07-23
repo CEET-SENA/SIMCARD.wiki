@@ -17,6 +17,9 @@
 # Descripción
 Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos un tutorial para instalar el software de 2 proveedores de tarjetas para SIMCARDS. Los dos proveedores son OSMOCOM y OpenCells. Ambas soluciones utilizan codigo abierto, por tanto es importante revisar primero la licencia para saber en que casos el usuario final puede modificar el codigo.
 # OSMOCOM
+Esta primera opcion es utilizada dentro del Centro de Electricidad, Electronica y Telecomunicaciones (CEET) del SENA. Ubicado en la SEDE COMPLEJO SUR, Localidad Antonio Nariño, Av. Cra 30 # 17B-25 sur.
+
+
 ![image](https://github.com/user-attachments/assets/73d884fa-18ef-4aae-8986-69fda6e491f6)
 ![image](https://github.com/user-attachments/assets/c35922d6-dc5c-4bbc-bc6c-e96ee046a06f)
 # pySim
