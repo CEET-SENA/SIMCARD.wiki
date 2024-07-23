@@ -497,7 +497,190 @@ KIK1	4054195F4984B8DA0ABF5B62393F0435
 
 ### Programar SIM Card
 ```shell
-python3 pySim-prog.py --pcsc-device=0 --type="sysmoISIM-SJA2" --name=Open5GS --pin-adm=87025588 --acc=0002 --iccid=8988211000000543515 --imsi=001010000010001 --mcc=001 --mnc=01 --ki=5BAD8598D1F631E3ED76F9333B8AA26F --opc=BA5205DDC6FCA1DF6B83A1CC69859514 --msisdn=10001 --ims-hdomain=ims.mnc001.mcc001.3gppnetwork.org --impi=001010000010001@ims.mnc001.mcc001.3gppnetwork.org --impu=sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org --pcscf=pcscf.ims.mnc001.mcc001.3gppnetwork.org
+lfarizav@lfarizav-MacBookPro11-1:~/pysim$ python3 pySim-prog.py --pcsc-device=0 --type="sysmoISIM-SJA2" --name=Open5GS --pin-adm=85049428 --acc=0003 --iccid=8988211000000543524 --imsi=001010000010003 --mcc=001 --mnc=01 --ki=5BAD8598D1F631E3ED76F9333B8AA26F --opc=BA5205DDC6FCA1DF6B83A1CC69859514 --msisdn=10003 --ims-hdomain=ims.mnc001.mcc001.3gppnetwork.org --impi=001010000010003@ims.mnc001.mcc001.3gppnetwork.org --impu=sip:001010000010003@ims.mnc001.mcc001.3gppnetwork.org --pcscf=pcscf.ims.mnc001.mcc001.3gppnetwork.org
+QSocketNotifier: Can only be used with threads started with QThread
+Using reader PCSC[SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00]
+Ready for Programming: Insert card now (or CTRL-C to cancel)
+Generated card parameters :
+ > Name     : Open5GS
+ > SMSP     : e1ffffffffffffffffffffffff0581005155f5ffffffffffff000000
+ > ICCID    : 8988211000000543524
+ > MCC/MNC  : 001/01
+ > IMSI     : 001010000010003
+ > Ki       : 5BAD8598D1F631E3ED76F9333B8AA26F
+ > OPC      : BA5205DDC6FCA1DF6B83A1CC69859514
+ > ACC      : 0003
+ > ADM1(hex): 3835303439343238
+ > OPMODE   : None
+Programming ...
+Warning: Programming of the ICCID is not implemented for this type of card.
+
+Card programming failed with an exception:
+---------------------8<---------------------
+Traceback (most recent call last):
+  File "/home/lfarizav/pysim/pySim/commands.py", line 335, in read_binary
+    data, sw = self.send_apdu_checksw(pdu)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/commands.py", line 143, in send_apdu_checksw
+    return self._tp.send_apdu_checksw(pdu, sw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/transport/__init__.py", line 224, in send_apdu_checksw
+    raise SwMatchError(rv[1], sw.lower(), self.sw_interpreter)
+pySim.exceptions.SwMatchError: SW match failed! Expected 9000 and got 6984.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lfarizav/pysim/pySim-prog.py", line 797, in <module>
+    rc = process_card(scc, opts, first, ch)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim-prog.py", line 749, in process_card
+    card.program(cp)
+  File "/home/lfarizav/pysim/pySim/legacy/cards.py", line 1498, in program
+    sw = self.update_ehplmn(p['mcc'], p['mnc'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/legacy/cards.py", line 255, in update_ehplmn
+    data = self._scc.read_binary(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/commands.py", line 337, in read_binary
+    raise ValueError('%s, failed to read (offset %d)' %
+ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset 0)
+---------------------8<---------------------
+
+Programming failed: Remove card from reader
+
+lfarizav@lfarizav-MacBookPro11-1:~/pysim$ ./pySim-read.py -p0
+QSocketNotifier: Can only be used with threads started with QThread
+Using reader PCSC[SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00]
+Reading ...
+Autodetected card type: sysmoISIM-SJA2
+ICCID: 8988211000000543507
+IMSI: 001010000010003
+GID1: ffffffffffffffffffff
+GID2: ffffffffffffffffffff
+SMSP: ffffffffffffffffffffffffffffffffffffffffffffffffe1ffffffffffffffffffffffff0581005155f5ffffffffffff000000
+SPN: Open5GS
+Show in HPLMN: True
+Hide in OPLMN: True
+PLMNsel: 00f110ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+PLMNwAcT:
+	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+
+OPLMNwAcT:
+	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+
+HPLMNAcT:
+	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+
+ACC: 0003
+MSISDN (NPI=1 ToN=3): 10003
+Administrative data: 00000002
+	MS operation mode: normal
+	Ciphering Indicator: disabled
+SIM Service Table: ff33ffff3f003f0f300cf0c3f00000
+	Service 1 - CHV1 disable function
+	Service 2 - Abbreviated Dialling Numbers (ADN)
+	Service 3 - Fixed Dialling Numbers (FDN)
+	Service 4 - Short Message Storage (SMS)
+	Service 5 - Advice of Charge (AoC)
+	Service 6 - Capability Configuration Parameters (CCP)
+	Service 7 - PLMN selector
+	Service 8 - RFU
+	Service 9 - MSISDN
+	Service 10 - Extension1
+	Service 13 - Last Number Dialled (LND)
+	Service 14 - Cell Broadcast Message Identifier
+	Service 17 - Service Provider Name
+	Service 18 - Service Dialling Numbers (SDN)
+	Service 19 - Extension3
+	Service 20 - RFU
+	Service 21 - VGCS Group Identifier List (EFVGCS and EFVGCSS)
+	Service 22 - VBS Group Identifier List (EFVBS and EFVBSS)
+	Service 23 - enhanced Multi-Level Precedence and Pre-emption Service
+	Service 24 - Automatic Answer for eMLPP
+	Service 25 - Data download via SMS-CB
+	Service 26 - Data download via SMS-PP
+	Service 27 - Menu selection
+	Service 28 - Call control
+	Service 29 - Proactive SIM
+	Service 30 - Cell Broadcast Message Identifier Ranges
+	Service 31 - Barred Dialling Numbers (BDN)
+	Service 32 - Extension4
+	Service 33 - De-personalization Control Keys
+	Service 34 - Co-operative Network List
+	Service 35 - Short Message Status Reports
+	Service 36 - Network's indication of alerting in the MS
+	Service 37 - Mobile Originated Short Message control by SIM
+	Service 38 - GPRS
+	Service 49 - MExE
+	Service 50 - Reserved and shall be ignored
+	Service 51 - PLMN Network Name
+	Service 52 - Operator PLMN List
+	Service 53 - Mailbox Dialling Numbers
+	Service 54 - Message Waiting Indication Status
+	Service 57 - Multimedia Messaging Service (MMS)
+	Service 58 - Extension 8
+	Service 59 - MMS User Connectivity Parameters
+
+Traceback (most recent call last):
+  File "/home/lfarizav/pysim/pySim/commands.py", line 335, in read_binary
+    data, sw = self.send_apdu_checksw(pdu)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/commands.py", line 143, in send_apdu_checksw
+    return self._tp.send_apdu_checksw(pdu, sw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/transport/__init__.py", line 224, in send_apdu_checksw
+    raise SwMatchError(rv[1], sw.lower(), self.sw_interpreter)
+pySim.exceptions.SwMatchError: SW match failed! Expected 9000 and got 6984.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lfarizav/pysim/./pySim-read.py", line 250, in <module>
+    (res, sw) = usim_card.read_ehplmn()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/legacy/cards.py", line 248, in read_ehplmn
+    (res, sw) = self._scc.read_binary(EF_USIM_ADF_map['EHPLMN'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/commands.py", line 337, in read_binary
+    raise ValueError('%s, failed to read (offset %d)' %
+ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset 0)
+lfarizav@lfarizav-MacBookPro11-1:~/pysim$ 
+
+
 ```
 Para esta tarea es importante tener a la mano 
 
