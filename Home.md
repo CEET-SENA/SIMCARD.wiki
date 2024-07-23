@@ -20,6 +20,7 @@ Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos 
 ![image](https://github.com/user-attachments/assets/73d884fa-18ef-4aae-8986-69fda6e491f6)
 ![image](https://github.com/user-attachments/assets/c35922d6-dc5c-4bbc-bc6c-e96ee046a06f)
 
+# OSMOCOM
 
 # pySim
 pySim es una plataforma compuesta por un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
