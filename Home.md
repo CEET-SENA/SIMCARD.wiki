@@ -344,4 +344,8 @@ USIM Service Provider Name: OpenAirInterface
 No ADM code of 8 figures, can't program the UICC
 ```
 ## Quemar la SIM Card
-Es importante saber que para utilizar una SIM Card y programarla es necesario comprar una SIM Card abierta. OpenCells vende sus propias SIM Cards y por lo general trae la informacion que se muestra previamente.
+Es importante saber que para utilizar una SIM Card y programarla es necesario comprar una SIM Card abierta. OpenCells vende sus propias SIM Cards y por lo general trae la informacion que se muestra previamente. Es MUY IMPORTANTE mencionar que para quemar las SIM Card de OpenCells es necesario utilizar un codigo ADM compuesto por 5 digitos que es proporcionado por el OpenCells.
+Un ejemplo para quemar una SIM Card usando la solucion de OpenCells es el siguiente:
+```shell
+
+```
