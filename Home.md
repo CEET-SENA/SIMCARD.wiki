@@ -271,6 +271,7 @@ ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset
 ```
 # OpenCells
 Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com.
+Esta opcion es utilizada por el investigador Luis Felipe Ariza Vesga y es traida desde Francia, donde realizo su pasantia internacional en  EURECOM como parte de su doctorado en telecomunicaciones.
 
 ![image](https://github.com/user-attachments/assets/607b657c-467d-4391-922a-f05ea3001b9c)![image](https://github.com/user-attachments/assets/470eeb9e-2d9c-4987-9c0e-79002a400d72)
 
