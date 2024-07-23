@@ -435,26 +435,9 @@ Done !
 ```shell
 
 ### Quemar una SIM Card 
-Para quemar la SIM Card es importante seguir estos pasos:
-### Descargar el Java Runtime Environment
-```shell
-sudo apt install default-jre
-```
-### Clonar el repositorio
+Para quemar la SIM Card es importante seguir sus abonados y el tipo de servicio que necesita, ya sea solo datos, IMS y mensajes de texto.
 
-```shell
-lfarizav@lfarizav-MacBookPro11-1:~$ git clone https://github.com/herlesupreeth/CoIMS_Wiki
-Cloning into 'CoIMS_Wiki'...
-remote: Enumerating objects: 66, done.
-remote: Counting objects: 100% (66/66), done.
-remote: Compressing objects: 100% (43/43), done.
-remote: Total 66 (delta 37), reused 48 (delta 23), pack-reused 0
-Receiving objects: 100% (66/66), 12.81 MiB | 8.33 MiB/s, done.
-Resolving deltas: 100% (37/37), done.
-lfarizav@lfarizav-MacBookPro11-1:~$ cd CoIMS_Wiki/
-lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ alias gp="java -jar $PWD/gp.jar"
-lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ 
-```
+
 ### Abonados
 Se toma la informacion de los abonados utilizados por el investigador y dinamizador SENNOVA CEET, Mauricio Vargas en su pagina de Github: https://github.com/MAlexVR/docker_open5gs
 ```shell
