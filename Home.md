@@ -29,6 +29,8 @@ sudo apt update
 ```shell
 sudo apt-get install pcscd pcsc-tools libccid libpcsclite-dev python3-pyscard python3-serial python3-pip git -y
 ```
+## Revision de los puertos usb y de cuales dispositivos se encuentran conectados.
+
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ lsusb
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
@@ -39,20 +41,27 @@ Bus 001 Device 006: ID 8087:0aaa Intel Corp. Bluetooth 9460/9560 Jefferson Peak 
 Bus 001 Device 007: ID 04e6:5116 SCM Microsystems, Inc. SCR331-LC1 / SCR3310 SmartCard Reader
 Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 ```
+## Reseteo del puerto usb cuyo dispositivo SCM Microsystems, Inc. SCR331-LC1 / SCR3310 SmartCard Reader esta conectado. Hacer esto solo si el puerto usb no reconoce el quemador de SIM Cards.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo usbreset 04e6:5116
 Resetting SCR33xx v2.0 USB SC Reader ... ok
 ```
+## Escanear regularmente los puertos USB para identificar cada lector de SIM Cards.
+
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ pcsc_scan
 PC/SC device scanner
 V 1.7.1 (c) 2001-2022, Ludovic Rousseau <ludovic.rousseau@free.fr>
 SCardEstablishContext: Service not available.
 ```
+# Resetear el servicio pcscd si el este no esta disponible
+
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo systemctl restart pcscd.service 
 ```
+## Escanear regularmente los puertos USB para identificar cada lector de SIM Cards.
+En este caso el dispositivo lector esta conectado por USB y ha sido detectado por el servicio pcscd.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ pcsc_scan
@@ -112,7 +121,8 @@ Possibly identified card (using /usr/share/pcsc/smartcard_list.txt):
 	sysmoISIM-SJA2 (Telecommunication)
 	https://osmocom.org/projects/cellular-infrastructure/wiki/SysmoISIM-SJA2
 ```
-## Descarga del repositorio pysim
+## Descargar del repositorio pysim desde git://git.osmocom.org/pysim
+Es muy importante a la hora de instalar con python las dependencias, estas utilizen la opcion --break-system-packages, de lo contrario no sera posible hacer funcionar el lector de SIM Cards.
 
 ```shell
 sudo apt-get install python3-pyscard python3-serial python3-pip
@@ -121,6 +131,9 @@ git clone git://git.osmocom.org/pysim
 cd pysim
 pip3 install -r requirements.txt --break-system-packages
 ```
+
+## Ejecutar el programa pySim-read que lee la informacion almacenada en la SIM Card.
+
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ ./pySim-read.py -p0
 Using reader PCSC[SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00]
