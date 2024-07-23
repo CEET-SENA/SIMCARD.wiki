@@ -273,4 +273,3 @@ Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagin
 <center>
 ![image](https://github.com/user-attachments/assets/607b657c-467d-4391-922a-f05ea3001b9c)![image](https://github.com/user-attachments/assets/470eeb9e-2d9c-4987-9c0e-79002a400d72)
 </center>
-
