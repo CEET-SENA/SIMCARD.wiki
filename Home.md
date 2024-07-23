@@ -153,7 +153,7 @@ Show in HPLMN: True
 Hide in OPLMN: True
 PLMNsel: 00f110ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 PLMNwAcT:
-	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD
+	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD</center>
 	ffffff0000 # unused
 	ffffff0000 # unused
 	ffffff0000 # unused
@@ -270,6 +270,50 @@ ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset
 ```
 # OpenCells
 Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com.
-<center>
+
 ![image](https://github.com/user-attachments/assets/607b657c-467d-4391-922a-f05ea3001b9c)![image](https://github.com/user-attachments/assets/470eeb9e-2d9c-4987-9c0e-79002a400d72)
-</center>
+
+# Ir a la pagina https://open-cells.com/index.php/uiccsim-programing/ y descargar el repositorio.
+
+```shell
+lfarizav@lfarizav-OptiPlex-5260-AIO:~$ wget https://open-cells.com/d5138782a8739209ec5760865b1e53b0/uicc-v3.3.tgz
+--2024-07-23 13:35:00--  https://open-cells.com/d5138782a8739209ec5760865b1e53b0/uicc-v3.3.tgz
+Resolving open-cells.com (open-cells.com)... 91.234.194.210
+Connecting to open-cells.com (open-cells.com)|91.234.194.210|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 650972 (636K) [application/x-gzip]
+Saving to: ‘uicc-v3.3.tgz’
+
+uicc-v3.3.tgz       100%[===================>] 635.71K   593KB/s    in 1.1s    
+
+2024-07-23 13:35:03 (593 KB/s) - ‘uicc-v3.3.tgz’ saved [650972/650972]
+```
+## Descomprimir el archivo uicc-v3.3.tgz
+```shell
+lfarizav@lfarizav-OptiPlex-5260-AIO:~$ tar -xvzf uicc-v3.3.tgz 
+uicc-v3.3/
+uicc-v3.3/program_uicc
+uicc-v3.3/aes.h
+uicc-v3.3/program_uicc_pcsc
+uicc-v3.3/Makefile
+uicc-v3.3/uicc.h
+uicc-v3.3/milenage.h
+uicc-v3.3/REAME.txt
+uicc-v3.3/program_uicc.c
+```
+
+## Ingresar a la carpeta uicc-v3.3
+```shell
+lfarizav@lfarizav-OptiPlex-5260-AIO:~$ cd uicc-v3.3/
+```
+## Eliminar el archivo 
+```shell
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ ls
+aes.h     milenage.h    program_uicc.c     REAME.txt
+Makefile  program_uicc  program_uicc_pcsc  uicc.h
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ rm program_uicc
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ ls
+aes.h     milenage.h      program_uicc_pcsc  uicc.h
+Makefile  program_uicc.c  REAME.txt
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ 
+```
