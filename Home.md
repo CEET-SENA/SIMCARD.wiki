@@ -21,4 +21,4 @@ Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos 
 pySim es un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
 La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en 
 # OpenCells
-Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells.
+Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com/index.php/about/
