@@ -7,7 +7,7 @@
       </a>
     </td>
     <td style="border-collapse: collapse; border: none; vertical-align: center;">
-      <b><font size = "5">Tutoriales para instalar software para SIMCARDS</font></b>
+      <b><font size = "5">Tutoriales instalacion de software para SIMCARDS</font></b>
     </td>
   </tr>
 </table>
@@ -15,4 +15,10 @@
 # Author
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
-Esta wiki presenta un proyecto para semilleros del SENA. Este proyecto hace uso del software libre llamado GNURadio y utiliza la USRP b210 para implmentar un analizador de espectro.
+Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos un tutorial para instalar el software de 2 proveedores de tarjetas para SIMCARDS. Los dos proveedores son OSMOCOM y OpenCells.
+
+# pySim
+pySim es un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
+La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en 
+# OpenCells
+Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells.
