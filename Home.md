@@ -16,9 +16,10 @@
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
 Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos un tutorial para instalar el software de 2 proveedores de tarjetas para SIMCARDS. Los dos proveedores son OSMOCOM y OpenCells.
+
 # pySim
-pySim es un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
-La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en 
+pySim es una plataforma compuesta por un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
+La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en https://github.com/osmocom/pysim.
 
 ## Actualizar las listas de paquetes .deb
 ```shell
