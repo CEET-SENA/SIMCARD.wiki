@@ -18,6 +18,7 @@
 Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos un tutorial para instalar el software de 2 proveedores de tarjetas para SIMCARDS. Los dos proveedores son OSMOCOM y OpenCells.
 
 ![image](https://github.com/user-attachments/assets/73d884fa-18ef-4aae-8986-69fda6e491f6)
+![image](https://github.com/user-attachments/assets/c35922d6-dc5c-4bbc-bc6c-e96ee046a06f)
 
 
 # pySim
