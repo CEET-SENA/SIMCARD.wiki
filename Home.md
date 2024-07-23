@@ -26,7 +26,7 @@ Esta primera opcion es utilizada dentro del Centro de Electricidad, Electronica 
 pySim es una plataforma compuesta por un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
 La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en https://github.com/osmocom/pysim.
 
-## Actualizar las listas de paquetes .deb
+### Actualizar las listas de paquetes .deb
 ```shell
 sudo apt update
 ```
@@ -34,7 +34,7 @@ sudo apt update
 ```shell
 sudo apt-get install pcscd pcsc-tools libccid libpcsclite-dev python3-pyscard python3-serial python3-pip git -y
 ```
-## Revision de los puertos usb y de cuales dispositivos se encuentran conectados.
+### Revision de los puertos usb y de cuales dispositivos se encuentran conectados.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ lsusb
@@ -46,13 +46,13 @@ Bus 001 Device 006: ID 8087:0aaa Intel Corp. Bluetooth 9460/9560 Jefferson Peak 
 Bus 001 Device 007: ID 04e6:5116 SCM Microsystems, Inc. SCR331-LC1 / SCR3310 SmartCard Reader
 Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 ```
-## Reseteo del puerto usb cuyo dispositivo SCM Microsystems, Inc. SCR331-LC1 / SCR3310 SmartCard Reader esta conectado. Hacer esto solo si el puerto usb no reconoce el quemador de SIM Cards.
+### Reseteo del puerto usb cuyo dispositivo SCM Microsystems, Inc. SCR331-LC1 / SCR3310 SmartCard Reader esta conectado. Hacer esto solo si el puerto usb no reconoce el quemador de SIM Cards.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo usbreset 04e6:5116
 Resetting SCR33xx v2.0 USB SC Reader ... ok
 ```
-## Escanear regularmente los puertos USB para identificar cada lector de SIM Cards.
+### Escanear regularmente los puertos USB para identificar cada lector de SIM Cards.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ pcsc_scan
@@ -60,12 +60,12 @@ PC/SC device scanner
 V 1.7.1 (c) 2001-2022, Ludovic Rousseau <ludovic.rousseau@free.fr>
 SCardEstablishContext: Service not available.
 ```
-## Resetear el servicio pcscd si el este no esta disponible
+### Resetear el servicio pcscd si el este no esta disponible
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo systemctl restart pcscd.service 
 ```
-## Escanear regularmente los puertos USB para identificar cada lector de SIM Cards.
+### Escanear regularmente los puertos USB para identificar cada lector de SIM Cards.
 En este caso el dispositivo lector esta conectado por USB y ha sido detectado por el servicio pcscd.
 
 ```shell
@@ -126,7 +126,7 @@ Possibly identified card (using /usr/share/pcsc/smartcard_list.txt):
 	sysmoISIM-SJA2 (Telecommunication)
 	https://osmocom.org/projects/cellular-infrastructure/wiki/SysmoISIM-SJA2
 ```
-## Descargar del repositorio pysim desde git://git.osmocom.org/pysim
+### Descargar del repositorio pysim desde git://git.osmocom.org/pysim
 Es muy importante a la hora de instalar con python las dependencias, estas utilizen la opcion --break-system-packages, de lo contrario no sera posible hacer funcionar el lector de SIM Cards.
 
 ```shell
@@ -137,7 +137,7 @@ cd pysim
 pip3 install -r requirements.txt --break-system-packages
 ```
 
-## Ejecutar el programa pySim-read que lee la informacion almacenada en la SIM Card.
+### Ejecutar el programa pySim-read que lee la informacion almacenada en la SIM Card.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ ./pySim-read.py -p0
@@ -269,7 +269,7 @@ Traceback (most recent call last):
     raise ValueError('%s, failed to read (offset %d)' %
 ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset 0)
 ```
-## Otro ejemplo usando SIM Card de OpenCells
+### Otro ejemplo usando SIM Card de OpenCells
 ```shell
 lfarizav@lfarizav-MacBookPro11-1:~/pysim$ ./pySim-read.py -p0
 QSocketNotifier: Can only be used with threads started with QThread
@@ -434,13 +434,13 @@ SIM Service Table: ff33ffff00003f033000f0c3
 Done !
 ```shell
 
-## Quemar una SIM Card 
+### Quemar una SIM Card 
 Para quemar la SIM Card es importante seguir estos pasos:
-## Descargar el Java Runtime Environment
+### Descargar el Java Runtime Environment
 ```shell
 sudo apt install default-jre
 ```
-## Clonar el repositorio
+### Clonar el repositorio
 
 ```shell
 lfarizav@lfarizav-MacBookPro11-1:~$ git clone https://github.com/herlesupreeth/CoIMS_Wiki
@@ -455,7 +455,7 @@ lfarizav@lfarizav-MacBookPro11-1:~$ cd CoIMS_Wiki/
 lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ alias gp="java -jar $PWD/gp.jar"
 lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ 
 ```
-## Abonados
+### Abonados
 Se toma la informacion de los abonados utilizados por el investigador y dinamizador SENNOVA CEET, Mauricio Vargas en su pagina de Github: https://github.com/MAlexVR/docker_open5gs
 ```shell
 VALUE	SIM 1
@@ -501,13 +501,13 @@ Para esta tarea es importante tener a la mano
 ```
 
 
-# OpenCells
+## OpenCells
 Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com.
 Esta opcion es utilizada por el investigador Luis Felipe Ariza Vesga y es traida desde Francia, donde realizo su pasantia internacional en  EURECOM como parte de su doctorado en telecomunicaciones.
 
 ![image](https://github.com/user-attachments/assets/607b657c-467d-4391-922a-f05ea3001b9c)![image](https://github.com/user-attachments/assets/470eeb9e-2d9c-4987-9c0e-79002a400d72)
 
-## Ir a la pagina https://open-cells.com/index.php/uiccsim-programing/ y descargar el repositorio.
+### Ir a la pagina https://open-cells.com/index.php/uiccsim-programing/ y descargar el repositorio.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~$ wget https://open-cells.com/d5138782a8739209ec5760865b1e53b0/uicc-v3.3.tgz
@@ -522,7 +522,7 @@ uicc-v3.3.tgz       100%[===================>] 635.71K   593KB/s    in 1.1s
 
 2024-07-23 13:35:03 (593 KB/s) - ‘uicc-v3.3.tgz’ saved [650972/650972]
 ```
-## Descomprimir el archivo uicc-v3.3.tgz
+### Descomprimir el archivo uicc-v3.3.tgz
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~$ tar -xvzf uicc-v3.3.tgz 
 uicc-v3.3/
@@ -536,7 +536,7 @@ uicc-v3.3/REAME.txt
 uicc-v3.3/program_uicc.c
 ```
 
-## Ingresar a la carpeta uicc-v3.3
+### Ingresar a la carpeta uicc-v3.3
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~$ cd uicc-v3.3/
 ```
@@ -551,7 +551,7 @@ aes.h     milenage.h      program_uicc_pcsc  uicc.h
 Makefile  program_uicc.c  REAME.txt
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ 
 ```
-## Realizar make
+### Realizar make
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ make
 g++ --std=c++11 -g3 -I. -Wall program_uicc.c -o program_uicc
@@ -559,7 +559,7 @@ lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ ls
 aes.h     milenage.h    program_uicc.c     REAME.txt
 Makefile  program_uicc  program_uicc_pcsc  uicc.h
 ```
-## Leer una SIM Card
+### Leer una SIM Card
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ sudo ./program_uicc
 
@@ -575,7 +575,7 @@ USIM Service Provider Name: OpenAirInterface
 
 No ADM code of 8 figures, can't program the UICC
 ```
-## Quemar la SIM Card
+### Quemar la SIM Card
 Es importante saber que para utilizar una SIM Card y programarla es necesario comprar una SIM Card abierta. OpenCells vende sus propias SIM Cards y por lo general trae la informacion que se muestra previamente. Es MUY IMPORTANTE mencionar que para quemar las SIM Card de OpenCells es necesario utilizar un codigo ADM compuesto por 5 digitos que es proporcionado por el OpenCells.
 Un ejemplo para quemar una SIM Card usando la solucion de OpenCells es el siguiente:
 ```shell
@@ -605,7 +605,7 @@ USIM Service Provider Name: Open5GS
 Succeeded to authentify with SQN: 46710
 set HSS SQN value as: 46742
 ```
-## otro ejemplo es 
+### otro ejemplo es 
 ```shell
 lfarizav@lfarizav-MacBookPro11-1:~/Downloads/uicc-v3.3$ sudo ./program_uicc --adm 12345678 --opc BA5205DDC6FCA1DF6B83A1CC69859514 --key 5BAD8598D1F631E3ED76F9333B8AA26F --spn Open5GS --imsi 001010000010001 --iccid 8988211000000543515 --isdn 10001 --authenticate
 
