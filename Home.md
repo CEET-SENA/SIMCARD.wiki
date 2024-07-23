@@ -269,6 +269,200 @@ Traceback (most recent call last):
     raise ValueError('%s, failed to read (offset %d)' %
 ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset 0)
 ```
+## Otro ejemplo usando SIM Card de OpenCells
+```shell
+lfarizav@lfarizav-MacBookPro11-1:~/pysim$ ./pySim-read.py -p0
+QSocketNotifier: Can only be used with threads started with QThread
+Using reader PCSC[SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00]
+Reading ...
+Autodetected card type: OpenCells-SIM
+ICCID: 8988211000000543515
+IMSI: 001010000010001
+GID1: ffffffff
+GID2: ffffffff
+SMSP: ffffffffffffffffffffffffff1fffffffffffffffffffffffff1019ffffffffffffffffffffffff
+SPN: Open5GS
+Show in HPLMN: True
+Hide in OPLMN: False
+PLMNsel: 00f110ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+PLMNwAcT:
+	00f1107c00 # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, NG-RAN
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+
+OPLMNwAcT:
+	00f1107c00 # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, NG-RAN
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+	ffffffffff # unused
+
+HPLMNAcT:
+	00f1107c00 # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, NG-RAN
+	ffffffffff # unused
+	ffffffffff # unused
+
+ACC: 0001
+MSISDN (NPI=1 ToN=0): 10001
+Administrative data: 81000002
+	MS operation mode: type_approval_and_specific_facilities
+	Ciphering Indicator: disabled
+SIM Service Table: ff33ffff00003f033000f0c3
+	Service 1 - CHV1 disable function
+	Service 2 - Abbreviated Dialling Numbers (ADN)
+	Service 3 - Fixed Dialling Numbers (FDN)
+	Service 4 - Short Message Storage (SMS)
+	Service 5 - Advice of Charge (AoC)
+	Service 6 - Capability Configuration Parameters (CCP)
+	Service 7 - PLMN selector
+	Service 8 - RFU
+	Service 9 - MSISDN
+	Service 10 - Extension1
+	Service 13 - Last Number Dialled (LND)
+	Service 14 - Cell Broadcast Message Identifier
+	Service 17 - Service Provider Name
+	Service 18 - Service Dialling Numbers (SDN)
+	Service 19 - Extension3
+	Service 20 - RFU
+	Service 21 - VGCS Group Identifier List (EFVGCS and EFVGCSS)
+	Service 22 - VBS Group Identifier List (EFVBS and EFVBSS)
+	Service 23 - enhanced Multi-Level Precedence and Pre-emption Service
+	Service 24 - Automatic Answer for eMLPP
+	Service 25 - Data download via SMS-CB
+	Service 26 - Data download via SMS-PP
+	Service 27 - Menu selection
+	Service 28 - Call control
+	Service 29 - Proactive SIM
+	Service 30 - Cell Broadcast Message Identifier Ranges
+	Service 31 - Barred Dialling Numbers (BDN)
+	Service 32 - Extension4
+	Service 49 - MExE
+	Service 50 - Reserved and shall be ignored
+	Service 51 - PLMN Network Name
+	Service 52 - Operator PLMN List
+	Service 53 - Mailbox Dialling Numbers
+	Service 54 - Message Waiting Indication Status
+	Service 57 - Multimedia Messaging Service (MMS)
+	Service 58 - Extension 8
+
+Done !
+```shell
+
+## Quemar una SIM Card 
+Para quemar la SIM Card es importante seguir estos pasos:
+## Descargar el Java Runtime Environment
+```shell
+sudo apt install default-jre
+```
+## Clonar el repositorio
+
+```shell
+lfarizav@lfarizav-MacBookPro11-1:~$ git clone https://github.com/herlesupreeth/CoIMS_Wiki
+Cloning into 'CoIMS_Wiki'...
+remote: Enumerating objects: 66, done.
+remote: Counting objects: 100% (66/66), done.
+remote: Compressing objects: 100% (43/43), done.
+remote: Total 66 (delta 37), reused 48 (delta 23), pack-reused 0
+Receiving objects: 100% (66/66), 12.81 MiB | 8.33 MiB/s, done.
+Resolving deltas: 100% (37/37), done.
+lfarizav@lfarizav-MacBookPro11-1:~$ cd CoIMS_Wiki/
+lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ alias gp="java -jar $PWD/gp.jar"
+lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ 
+```
+
+Para esta tarea es importante tener a la mano 
+
+```shell
+
+```
+
+
 # OpenCells
 Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com.
 Esta opcion es utilizada por el investigador Luis Felipe Ariza Vesga y es traida desde Francia, donde realizo su pasantia internacional en  EURECOM como parte de su doctorado en telecomunicaciones.
