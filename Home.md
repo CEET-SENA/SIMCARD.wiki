@@ -494,6 +494,11 @@ KIC1	056C8B738C1BCECA4F3A9C722E65562B
 KID1	3F1D9A5FCEBB175644FDFDCBDE6B0E7C
 KIK1	4054195F4984B8DA0ABF5B62393F0435
 ```
+
+### Programar SIM Card
+```shell
+python3 pySim-prog.py --pcsc-device=0 --type="sysmoISIM-SJA2" --name=Open5GS --pin-adm=87025588 --acc=0002 --iccid=8988211000000543515 --imsi=001010000010001 --mcc=001 --mnc=01 --ki=5BAD8598D1F631E3ED76F9333B8AA26F --opc=BA5205DDC6FCA1DF6B83A1CC69859514 --msisdn=10001 --ims-hdomain=ims.mnc001.mcc001.3gppnetwork.org --impi=001010000010001@ims.mnc001.mcc001.3gppnetwork.org --impu=sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org --pcscf=pcscf.ims.mnc001.mcc001.3gppnetwork.org
+```
 Para esta tarea es importante tener a la mano 
 
 ```shell
