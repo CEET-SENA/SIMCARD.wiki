@@ -455,6 +455,8 @@ lfarizav@lfarizav-MacBookPro11-1:~$ cd CoIMS_Wiki/
 lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ alias gp="java -jar $PWD/gp.jar"
 lfarizav@lfarizav-MacBookPro11-1:~/CoIMS_Wiki$ 
 ```
+## Abonados
+Se toma la informacion de los abonados utilizados por el investigador y dinamizador SENNOVA CEET, Mauricio Vargas en su pagina de Github: https://github.com/MAlexVR/docker_open5gs
 ```shell
 VALUE	SIM 1
 IMSI	001010000010001
