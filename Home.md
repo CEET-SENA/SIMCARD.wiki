@@ -273,7 +273,7 @@ Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagin
 
 ![image](https://github.com/user-attachments/assets/607b657c-467d-4391-922a-f05ea3001b9c)![image](https://github.com/user-attachments/assets/470eeb9e-2d9c-4987-9c0e-79002a400d72)
 
-# Ir a la pagina https://open-cells.com/index.php/uiccsim-programing/ y descargar el repositorio.
+## Ir a la pagina https://open-cells.com/index.php/uiccsim-programing/ y descargar el repositorio.
 
 ```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~$ wget https://open-cells.com/d5138782a8739209ec5760865b1e53b0/uicc-v3.3.tgz
@@ -317,3 +317,29 @@ aes.h     milenage.h      program_uicc_pcsc  uicc.h
 Makefile  program_uicc.c  REAME.txt
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ 
 ```
+## Realizar make
+```shell
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ make
+g++ --std=c++11 -g3 -I. -Wall program_uicc.c -o program_uicc
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ ls
+aes.h     milenage.h    program_uicc.c     REAME.txt
+Makefile  program_uicc  program_uicc_pcsc  uicc.h
+```
+## Leer una SIM Card
+```shell
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/uicc-v3.3$ sudo ./program_uicc
+
+Existing values in USIM
+ICCID: 89860061100000000001
+WARNING: iccid luhn encoding of last digit not done 
+USIM IMSI: 208930100001101
+PLMN selector: : 0x02f8397c
+Operator Control PLMN selector: : 0x02f8397c
+Home PLMN selector: : 0x02f8397c
+USIM MSISDN: 00000001
+USIM Service Provider Name: OpenAirInterface
+
+No ADM code of 8 figures, can't program the UICC
+```
+## Quemar la SIM Card
+Es importante saber que para utilizar una SIM Card y programarla es necesario comprar una SIM Card abierta. OpenCells vende sus propias SIM Cards y por lo general trae la informacion que se muestra previamente.
