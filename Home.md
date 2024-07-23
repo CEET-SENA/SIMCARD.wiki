@@ -467,8 +467,8 @@ Ki	5BAD8598D1F631E3ED76F9333B8AA26F
 OPc	BA5205DDC6FCA1DF6B83A1CC69859514
 ICCID	8988211000000543515
 IMS DOMAIN	ims.mnc001.mcc001.3gppnetwork.org
-IMPI	[001010000010001@ims.mnc001.mcc001.3gppnetwork.org](mailto:001010000010001@ims.mnc001.mcc001.3gppnetwork.org)	
-IMPU	sip:[001010000010001@ims.mnc001.mcc001.3gppnetwork.org](mailto:001010000010001@ims.mnc001.mcc001.3gppnetwork.org) tel:10001 sip:[10001@ims.mnc001.mcc001.3gppnetwork.org](mailto:10001@ims.mnc001.mcc001.3gppnetwork.org)	
+IMPI	001010000010001@ims.mnc001.mcc001.3gppnetwork.org	
+IMPU	sip:001010000010001@ims.mnc001.mcc001.3gppnetwork.org tel:10001 sip:10001@ims.mnc001.mcc001.3gppnetwork.org	
 PCSCF	pcscf.ims.mnc001.mcc001.3gppnetwork.org
 KIC1	CD9DB47453E5691B48971F86DFB408CE
 KID1	35132A622B39BFCCA25B84FE61C088BF
@@ -485,7 +485,8 @@ Ki	DA4EDB6503743D404DA2F91A4446C26F
 OPc	1CFA68FDE88DCA322C1BF33D0F2709A0
 ICCID	8988211000000543523
 IMS DOMAIN	ims.mnc001.mcc001.3gppnetwork.org
-IMPU	sip:[001010000010001@ims.mnc001.mcc001.3gppnetwork.org](mailto:001010000010001@ims.mnc001.mcc001.3gppnetwork.org) tel:10001 sip:[001010000010002@ims.mnc001.mcc001.3gppnetwork.org](mailto:001010000010002@ims.mnc001.mcc001.3gppnetwork.org) tel:10002 sip:[10002@ims.mnc001.mcc001.3gppnetwork.org](mailto:10002@ims.mnc001.mcc001.3gppnetwork.org)
+IMPI    001010000010002@ims.mnc001.mcc001.3gppnetwork.org
+IMPU	sip:001010000010002@ims.mnc001.mcc001.3gppnetwork.org tel:10002 sip:10002@ims.mnc001.mcc001.3gppnetwork.org
 PCSCF	pcscf.ims.mnc001.mcc001.3gppnetwork.org
 KIC1	056C8B738C1BCECA4F3A9C722E65562B
 KID1	3F1D9A5FCEBB175644FDFDCBDE6B0E7C
