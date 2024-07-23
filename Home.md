@@ -22,7 +22,7 @@ Esta primera opcion es utilizada dentro del Centro de Electricidad, Electronica 
 
 ![image](https://github.com/user-attachments/assets/73d884fa-18ef-4aae-8986-69fda6e491f6)
 ![image](https://github.com/user-attachments/assets/c35922d6-dc5c-4bbc-bc6c-e96ee046a06f)
-# pySim
+## pySim
 pySim es una plataforma compuesta por un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
 La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en https://github.com/osmocom/pysim.
 
@@ -30,7 +30,7 @@ La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el
 ```shell
 sudo apt update
 ```
-## Instalacion de dependencias
+### Instalacion de dependencias
 ```shell
 sudo apt-get install pcscd pcsc-tools libccid libpcsclite-dev python3-pyscard python3-serial python3-pip git -y
 ```
