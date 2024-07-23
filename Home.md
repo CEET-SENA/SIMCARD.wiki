@@ -17,6 +17,229 @@
 # Descripción
 Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos un tutorial para instalar el software de 2 proveedores de tarjetas para SIMCARDS. Los dos proveedores son OSMOCOM y OpenCells.
 
+## Actualizar las listas de paquetes .deb
+sudo apt update
+
+## Instalacion de dependencias
+
+sudo apt-get install pcscd pcsc-tools libccid libpcsclite-dev python3-pyscard python3-serial python3-pip git -y
+
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 003: ID 413c:2113 Dell Computer Corp. KB216 Wired Keyboard
+Bus 001 Device 004: ID 413c:301a Dell Computer Corp. Dell MS116 Optical Mouse
+Bus 001 Device 005: ID 0bda:5760 Realtek Semiconductor Corp. Integrated_Webcam_FHD
+Bus 001 Device 006: ID 8087:0aaa Intel Corp. Bluetooth 9460/9560 Jefferson Peak (JfP)
+Bus 001 Device 007: ID 04e6:5116 SCM Microsystems, Inc. SCR331-LC1 / SCR3310 SmartCard Reader
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo usbreset 04e6:5116
+Resetting SCR33xx v2.0 USB SC Reader ... ok
+
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ pcsc_scan
+PC/SC device scanner
+V 1.7.1 (c) 2001-2022, Ludovic Rousseau <ludovic.rousseau@free.fr>
+SCardEstablishContext: Service not available.
+
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo systemctl restart pcscd.service 
+
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ pcsc_scan
+PC/SC device scanner
+V 1.7.1 (c) 2001-2022, Ludovic Rousseau <ludovic.rousseau@free.fr>
+Using reader plug'n play mechanism
+Scanning present readers...
+0: SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00
+ 
+Fri Jul 19 15:33:57 2024
+ Reader 0: SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00
+  Event number: 0
+  Card state: Card inserted, 
+  ATR: 3B 9F 96 80 1F 87 80 31 E0 73 FE 21 1B 67 4A 4C 75 30 34 05 4B A9
+
+ATR: 3B 9F 96 80 1F 87 80 31 E0 73 FE 21 1B 67 4A 4C 75 30 34 05 4B A9
++ TS = 3B --> Direct Convention
++ T0 = 9F, Y(1): 1001, K: 15 (historical bytes)
+  TA(1) = 96 --> Fi=512, Di=32, 16 cycles/ETU
+    250000 bits/s at 4 MHz, fMax for Fi = 5 MHz => 312500 bits/s
+  TD(1) = 80 --> Y(i+1) = 1000, Protocol T = 0 
+-----
+  TD(2) = 1F --> Y(i+1) = 0001, Protocol T = 15 - Global interface bytes following 
+-----
+  TA(3) = 87 --> Clock stop: state H - Class accepted by the card: (3G) A 5V B 3V C 1.8V 
++ Historical bytes: 80 31 E0 73 FE 21 1B 67 4A 4C 75 30 34 05 4B
+  Category indicator byte: 80 (compact TLV data object)
+    Tag: 3, len: 1 (card service data byte)
+      Card service data byte: E0
+        - Application selection: by full DF name
+        - Application selection: by partial DF name
+        - BER-TLV data objects available in EF.DIR
+        - EF.DIR and EF.ATR access services: by GET RECORD(s) command
+        - Card with MF
+    Tag: 7, len: 3 (card capabilities)
+      Selection methods: FE
+        - DF selection by full DF name
+        - DF selection by partial DF name
+        - DF selection by path
+        - DF selection by file identifier
+        - Implicit DF selection
+        - Short EF identifier supported
+        - Record number supported
+      Data coding byte: 21
+        - Behaviour of write functions: proprietary
+        - Value 'FF' for the first byte of BER-TLV tag fields: invalid
+        - Data unit in quartets: 2
+      Command chaining, length fields and logical channels: 1B
+        - Logical channel number assignment: by the interface device and card
+        - Maximum number of logical channels: 4
+    Tag: 6, len: 7 (pre-issuing data)
+      Data: 4A 4C 75 30 34 05 4B
++ TCK = A9 (correct checksum)
+
+Possibly identified card (using /usr/share/pcsc/smartcard_list.txt):
+3B 9F 96 80 1F 87 80 31 E0 73 FE 21 1B 67 4A 4C 75 30 34 05 4B A9
+	sysmoISIM-SJA2 (Telecommunication)
+	https://osmocom.org/projects/cellular-infrastructure/wiki/SysmoISIM-SJA2
+
+
+
+
+#Descarga del repositorio pysim
+sudo apt-get install python3-pyscard python3-serial python3-pip
+pip install pytlv --break-system-packages
+git clone git://git.osmocom.org/pysim
+cd pysim
+pip3 install -r requirements.txt --break-system-packages
+
+lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ ./pySim-read.py -p0
+Using reader PCSC[SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00]
+Reading ...
+Autodetected card type: sysmoISIM-SJA2
+ICCID: 8988211000000543523
+IMSI: 001010000010002
+GID1: ffffffffffffffffffff
+GID2: ffffffffffffffffffff
+SMSP: ffffffffffffffffffffffffffffffffffffffffffffffffe1ffffffffffffffffffffffff0581005155f5ffffffffffff000000
+SPN: Open5GS
+Show in HPLMN: True
+Hide in OPLMN: True
+PLMNsel: 00f110ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+PLMNwAcT:
+	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+
+OPLMNwAcT:
+	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+
+HPLMNAcT:
+	00f110ffff # MCC: 001 MNC: 01 AcT: E-UTRAN NB-S1, E-UTRAN WB-S1, EC-GSM-IoT, GSM, GSM COMPACT, NG-RAN, UTRAN, cdma2000 1xRTT, cdma2000 HRPD
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+	ffffff0000 # unused
+
+ACC: 0004
+MSISDN (NPI=1 ToN=3): 10002
+Administrative data: 00000002
+	MS operation mode: normal
+	Ciphering Indicator: disabled
+SIM Service Table: ff33ffff3f003f0f300cf0c3f00000
+	Service 1 - CHV1 disable function
+	Service 2 - Abbreviated Dialling Numbers (ADN)
+	Service 3 - Fixed Dialling Numbers (FDN)
+	Service 4 - Short Message Storage (SMS)
+	Service 5 - Advice of Charge (AoC)
+	Service 6 - Capability Configuration Parameters (CCP)
+	Service 7 - PLMN selector
+	Service 8 - RFU
+	Service 9 - MSISDN
+	Service 10 - Extension1
+	Service 13 - Last Number Dialled (LND)
+	Service 14 - Cell Broadcast Message Identifier
+	Service 17 - Service Provider Name
+	Service 18 - Service Dialling Numbers (SDN)
+	Service 19 - Extension3
+	Service 20 - RFU
+	Service 21 - VGCS Group Identifier List (EFVGCS and EFVGCSS)
+	Service 22 - VBS Group Identifier List (EFVBS and EFVBSS)
+	Service 23 - enhanced Multi-Level Precedence and Pre-emption Service
+	Service 24 - Automatic Answer for eMLPP
+	Service 25 - Data download via SMS-CB
+	Service 26 - Data download via SMS-PP
+	Service 27 - Menu selection
+	Service 28 - Call control
+	Service 29 - Proactive SIM
+	Service 30 - Cell Broadcast Message Identifier Ranges
+	Service 31 - Barred Dialling Numbers (BDN)
+	Service 32 - Extension4
+	Service 33 - De-personalization Control Keys
+	Service 34 - Co-operative Network List
+	Service 35 - Short Message Status Reports
+	Service 36 - Network's indication of alerting in the MS
+	Service 37 - Mobile Originated Short Message control by SIM
+	Service 38 - GPRS
+	Service 49 - MExE
+	Service 50 - Reserved and shall be ignored
+	Service 51 - PLMN Network Name
+	Service 52 - Operator PLMN List
+	Service 53 - Mailbox Dialling Numbers
+	Service 54 - Message Waiting Indication Status
+	Service 57 - Multimedia Messaging Service (MMS)
+	Service 58 - Extension 8
+	Service 59 - MMS User Connectivity Parameters
+
+Traceback (most recent call last):
+  File "/home/lfarizav/pysim/pySim/commands.py", line 335, in read_binary
+    data, sw = self.send_apdu_checksw(pdu)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/commands.py", line 143, in send_apdu_checksw
+    return self._tp.send_apdu_checksw(pdu, sw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/transport/__init__.py", line 224, in send_apdu_checksw
+    raise SwMatchError(rv[1], sw.lower(), self.sw_interpreter)
+pySim.exceptions.SwMatchError: SW match failed! Expected 9000 and got 6984.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/lfarizav/pysim/./pySim-read.py", line 250, in <module>
+    (res, sw) = usim_card.read_ehplmn()
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/legacy/cards.py", line 248, in read_ehplmn
+    (res, sw) = self._scc.read_binary(EF_USIM_ADF_map['EHPLMN'])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lfarizav/pysim/pySim/commands.py", line 337, in read_binary
+    raise ValueError('%s, failed to read (offset %d)' %
+ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset 0)
+
+
 # pySim
 pySim es un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
 La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en 
