@@ -16,14 +16,19 @@
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
 Esta wiki presenta una parte del proyecto 4G/5G. En este tutorial encontraremos un tutorial para instalar el software de 2 proveedores de tarjetas para SIMCARDS. Los dos proveedores son OSMOCOM y OpenCells.
+# pySim
+pySim es un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
+La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en 
 
 ## Actualizar las listas de paquetes .deb
+```shell
 sudo apt update
-
+```
 ## Instalacion de dependencias
-
+```shell
 sudo apt-get install pcscd pcsc-tools libccid libpcsclite-dev python3-pyscard python3-serial python3-pip git -y
-
+```
+```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ lsusb
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 Bus 001 Device 003: ID 413c:2113 Dell Computer Corp. KB216 Wired Keyboard
@@ -32,17 +37,23 @@ Bus 001 Device 005: ID 0bda:5760 Realtek Semiconductor Corp. Integrated_Webcam_F
 Bus 001 Device 006: ID 8087:0aaa Intel Corp. Bluetooth 9460/9560 Jefferson Peak (JfP)
 Bus 001 Device 007: ID 04e6:5116 SCM Microsystems, Inc. SCR331-LC1 / SCR3310 SmartCard Reader
 Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+```
 
+```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo usbreset 04e6:5116
 Resetting SCR33xx v2.0 USB SC Reader ... ok
-
+```
+```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ pcsc_scan
 PC/SC device scanner
 V 1.7.1 (c) 2001-2022, Ludovic Rousseau <ludovic.rousseau@free.fr>
 SCardEstablishContext: Service not available.
-
+```
+```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ sudo systemctl restart pcscd.service 
+```
 
+```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ pcsc_scan
 PC/SC device scanner
 V 1.7.1 (c) 2001-2022, Ludovic Rousseau <ludovic.rousseau@free.fr>
@@ -99,17 +110,17 @@ Possibly identified card (using /usr/share/pcsc/smartcard_list.txt):
 3B 9F 96 80 1F 87 80 31 E0 73 FE 21 1B 67 4A 4C 75 30 34 05 4B A9
 	sysmoISIM-SJA2 (Telecommunication)
 	https://osmocom.org/projects/cellular-infrastructure/wiki/SysmoISIM-SJA2
+```
+## Descarga del repositorio pysim
 
-
-
-
-#Descarga del repositorio pysim
+```shell
 sudo apt-get install python3-pyscard python3-serial python3-pip
 pip install pytlv --break-system-packages
 git clone git://git.osmocom.org/pysim
 cd pysim
 pip3 install -r requirements.txt --break-system-packages
-
+```
+```shell
 lfarizav@lfarizav-OptiPlex-5260-AIO:~/pysim$ ./pySim-read.py -p0
 Using reader PCSC[SCM Microsystems Inc. SCR 3310 [CCID Interface] (53312102226966) 00 00]
 Reading ...
@@ -238,10 +249,7 @@ Traceback (most recent call last):
   File "/home/lfarizav/pysim/pySim/commands.py", line 337, in read_binary
     raise ValueError('%s, failed to read (offset %d)' %
 ValueError: SW match failed! Expected 9000 and got 6984., failed to read (offset 0)
-
-
-# pySim
-pySim es un conjunto de programas desarrollado en python para comunicarse con tarjetas SIM/UICC/USIM/ISIM.
-La pagina principal se encuentra en https://osmocom.org/projects/pysim/wiki y el repositorio en 
+```
 # OpenCells
 Laurent Thomas contruyo y maneja el proyecto de la compania Open Cells. La pagina principal se encuentra en https://open-cells.com/index.php/about/
+
