@@ -372,5 +372,32 @@ USIM MSISDN: 10002f
 USIM Service Provider Name: Open5GS
 Succeeded to authentify with SQN: 46710
 set HSS SQN value as: 46742
+```
+## otro ejemplo es 
+```shell
+lfarizav@lfarizav-MacBookPro11-1:~/Downloads/uicc-v3.3$ sudo ./program_uicc --adm 12345678 --opc BA5205DDC6FCA1DF6B83A1CC69859514 --key 5BAD8598D1F631E3ED76F9333B8AA26F --spn Open5GS --imsi 001010000010001 --iccid 8988211000000543515 --isdn 10001 --authenticate
 
+Existing values in USIM
+ICCID: 8988211000000543523f
+WARNING: iccid luhn encoding of last digit not done 
+USIM IMSI: 001010000010002
+PLMN selector: : 0x00f1107c
+Operator Control PLMN selector: : 0x00f1107c
+Home PLMN selector: : 0x00f1107c
+USIM MSISDN: 10002f
+USIM Service Provider Name: Open5GS
+
+Setting new values
+
+Reading UICC values after uploading new values
+ICCID: 8988211000000543515f
+WARNING: iccid luhn encoding of last digit not done 
+USIM IMSI: 001010000010001
+PLMN selector: : 0x00f1107c
+Operator Control PLMN selector: : 0x00f1107c
+Home PLMN selector: : 0x00f1107c
+USIM MSISDN: 10001f
+USIM Service Provider Name: Open5GS
+Succeeded to authentify with SQN: 46742
+set HSS SQN value as: 46774
 ```
