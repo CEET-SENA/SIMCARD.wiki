@@ -347,5 +347,30 @@ No ADM code of 8 figures, can't program the UICC
 Es importante saber que para utilizar una SIM Card y programarla es necesario comprar una SIM Card abierta. OpenCells vende sus propias SIM Cards y por lo general trae la informacion que se muestra previamente. Es MUY IMPORTANTE mencionar que para quemar las SIM Card de OpenCells es necesario utilizar un codigo ADM compuesto por 5 digitos que es proporcionado por el OpenCells.
 Un ejemplo para quemar una SIM Card usando la solucion de OpenCells es el siguiente:
 ```shell
+lfarizav@lfarizav-MacBookPro11-1:~/Downloads$ sudo ./program_ucicc --adm 12345678 --opc 1CFA68FDE88DCA322C1BF33D0F2709A0 --key DA4EDB6503743D404DA2F91A4446C26F --spn Open5GS --imsi 001010000010002 --iccid 8988211000000543523 --isdn 10002 --authenticate
+
+Existing values in USIM
+ICCID: 8988211000000543515f
+WARNING: iccid luhn encoding of last digit not done 
+USIM IMSI: 001010000010001
+PLMN selector: : 0x00f1107c
+Operator Control PLMN selector: : 0x00f1107c
+Home PLMN selector: : 0x00f1107c
+USIM MSISDN: 10001f
+USIM Service Provider Name: Open5GS
+
+Setting new values
+
+Reading UICC values after uploading new values
+ICCID: 8988211000000543523f
+WARNING: iccid luhn encoding of last digit not done 
+USIM IMSI: 001010000010002
+PLMN selector: : 0x00f1107c
+Operator Control PLMN selector: : 0x00f1107c
+Home PLMN selector: : 0x00f1107c
+USIM MSISDN: 10002f
+USIM Service Provider Name: Open5GS
+Succeeded to authentify with SQN: 46710
+set HSS SQN value as: 46742
 
 ```
